@@ -1,0 +1,20 @@
+{
+  "name": "clone-dodge-devvit",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "devvit": "0.12.15",
+    "@devvit/web": "0.12.15",
+    "@devvit/start": "0.12.15",
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0"
+  }
+}
