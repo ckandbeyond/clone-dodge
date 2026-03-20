@@ -29,3 +29,19 @@ window.addEventListener('game:over', function (e) {
     submitScore(score);
   }
 });
+
+// Hide MakerMint loading screen once the game canvas starts rendering
+// The game engine calls requestAnimationFrame when ready — we detect the first frame
+var loadingHidden = false;
+function checkGameReady() {
+  var canvas = document.getElementById('game');
+  if (!loadingHidden && canvas && canvas.width > 0 && canvas.height > 0) {
+    loadingHidden = true;
+    if (typeof window.__hideLoading === 'function') {
+      window.__hideLoading();
+    }
+  } else {
+    requestAnimationFrame(checkGameReady);
+  }
+}
+requestAnimationFrame(checkGameReady);

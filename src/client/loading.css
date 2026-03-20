@@ -1,0 +1,123 @@
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(820px 520px at 50% 35%, rgba(17, 17, 17, 0.06), transparent 60%),
+    #fbfbfb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+#loading.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#loading .stage {
+  width: 360px;
+  height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: center;
+}
+
+#loading .center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+}
+
+#loading .logoWrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+#loading .mmSvg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 84px;
+  height: 80px;
+  filter: drop-shadow(0 20px 60px rgba(17, 17, 17, 0.10));
+}
+
+#loading .mBase {
+  fill: none;
+  stroke: rgba(17, 17, 17, 0.22);
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#loading .mHi {
+  fill: none;
+  stroke: rgba(37, 194, 160, 1);
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.12 0.88;
+  stroke-dashoffset: 1;
+  animation: mRun 2.2s linear infinite;
+}
+
+@keyframes mRun { to { stroke-dashoffset: 0; } }
+
+#loading .title {
+  margin: 14px 0 0;
+  font-family: "Instrument Serif", ui-serif, Georgia, serif;
+  font-weight: 400;
+  font-size: var(--title-size, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+  color: rgba(17, 17, 17, 1);
+  white-space: nowrap;
+  min-height: 1.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loading .title.intro {
+  opacity: 0;
+  animation: titleIntro 1400ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+#loading .title.swap {
+  animation: titleSwap 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes titleIntro {
+  0%   { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+  60%  { opacity: 1; transform: translateY(0);  filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0);  filter: blur(0); }
+}
+
+@keyframes titleSwap {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #loading .mHi,
+  #loading .title.intro,
+  #loading .title.swap {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
