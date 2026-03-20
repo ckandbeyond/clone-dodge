@@ -1,5 +1,7 @@
 import { Hono } from 'hono';
-import { redis, reddit, context } from '@devvit/web/server';
+import { serve } from '@hono/node-server';
+import { createServer, context } from '@devvit/server';
+import { redis, reddit } from '@devvit/web/server';
 import type { UiResponse } from '@devvit/web/shared';
 import type {
   LeaderboardResponse,
@@ -88,17 +90,29 @@ app.post('/api/score', async (c) => {
 
 // POST /internal/menu/create-post — moderator action to create a game post
 app.post('/internal/menu/create-post', async (c) => {
-  const post = await reddit.submitCustomPost({
-    title: 'Clone Dodge — Dodge the Clones!',
-    subredditName: context.subredditName,
-    textFallback: {
-      text: 'Clone Dodge — Dodge the Clones! Play at reddit.com.',
-    },
-  });
+  try {
+    const post = await reddit.submitCustomPost({
+      title: 'Clone Dodge — Dodge the Clones!',
+      subredditName: context.subredditName,
+      textFallback: {
+        text: 'Clone Dodge — Dodge the Clones! Play at reddit.com.',
+      },
+    });
 
-  return c.json<UiResponse>({
-    navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
-  }, 200);
+    return c.json<UiResponse>({
+      navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
+    }, 200);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return c.json<UiResponse>({
+      showToast: { text: `Error: ${message}`, appearance: 'neutral' },
+    }, 200);
+  }
 });
 
-export default app;
+// Start the server using Devvit's createServer
+serve({
+  fetch: app.fetch,
+  createServer,
+  port: 3000,
+});
