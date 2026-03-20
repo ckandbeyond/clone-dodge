@@ -2,10 +2,10 @@
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
   "name": "clone-dodge",
   "post": {
-    "dir": "public",
+    "dir": "dist/client",
     "entrypoints": {
-      "default": { "inline": true, "entry": "splash.html" },
-      "game": { "entry": "game.html" }
+      "default": { "inline": true, "entry": "public/splash.html" },
+      "game": { "entry": "public/game.html" }
     }
   },
   "server": {
