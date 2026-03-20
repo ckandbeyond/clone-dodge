@@ -1,0 +1,73 @@
+{
+  "theme": "neon electric arcade glow futuristic cyberpunk",
+  "output_dir": "/var/local/makermint/clone-dodge-yPMh2psh/workspace/public/fonts",
+  "timestamp": "2026-03-20T04:43:19",
+  "elapsed_s": 163.68,
+  "dry_run": false,
+  "glyphs": 36,
+  "sheets": [
+    {
+      "file": "font_sheet_1.png",
+      "width": 1024,
+      "height": 2048
+    }
+  ],
+  "batches": [
+    {
+      "batch": "sheet_1",
+      "glyphs": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ]
+    },
+    {
+      "batch": "sheet_2",
+      "glyphs": [
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R"
+      ]
+    },
+    {
+      "batch": "sheet_3",
+      "glyphs": [
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "0"
+      ]
+    },
+    {
+      "batch": "sheet_4",
+      "glyphs": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  ]
+}
