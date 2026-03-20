@@ -90,6 +90,10 @@ app.post('/api/score', async (c) => {
 app.post('/internal/menu/create-post', async (c) => {
   const post = await reddit.submitCustomPost({
     title: 'Clone Dodge — Dodge the Clones!',
+    subredditName: context.subredditName,
+    textFallback: {
+      text: 'Clone Dodge — Dodge the Clones! Play at reddit.com.',
+    },
   });
 
   return c.json<UiResponse>({
